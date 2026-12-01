@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC MAKER - Catálogo de Laptops y Equipos de Escritorio Reacondicionados</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config for Theme Extension -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        pcmaker: {
+                            green: '#77B822',
+                            greenhover: '#66A01C',
+                            blue: '#389AC9',
+                            bluehover: '#2D82AC',
+                            lightbg: '#F8FAFC',
+                            cardlight: '#FFFFFF',
+                            darkbg: '#0F172A',
+                            carddark: '#1E293B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        html.light body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+
+        html.dark body {
+            background-color: #0B0F17;
+            color: #F8FAFC;
+        }
+
+        .theme-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html.light .theme-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        html.light .theme-card:hover {
+            border-color: #389AC9;
+            box-shadow: 0 12px 24px -10px rgba(56, 154, 201, 0.25);
+            transform: translateY(-3px);
+        }
+
+        html.dark .theme-card {
+            background-color: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        html.dark .theme-card:hover {
+            border-color: #389AC9;
+            box-shadow: 0 0 25px rgba(56, 154, 201, 0.2);
+            transform: translateY(-3px);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #389AC9;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-pcmaker-green selection:text-white">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 lg:px-8 py-3 transition-colors">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+            
+            <!-- Logo Brand -->
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3 group">
+                    <!-- LOGO AUMENTADO DE TAMAÑO Y CON SOPORTE PARA TU ARCHIVO DE IMAGEN -->
+                    <div class="h-16 w-auto flex items-center justify-center p-1 bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                        <img src="logo.png" alt="PC MAKER Logo" class="h-14 w-auto object-contain" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x80?text=PC+MAKER';">
+                    </div>
+                </a>
+
+                <!-- Mobile Action Toggle -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button id="theme-toggle-mobile" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+                    <a href="https://wa.me/528120003304" target="_blank" class="p-2 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded-xl">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Global Search Box -->
+            <div class="w-full md:w-96 relative">
+                <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-pcmaker-blue"></i>
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    placeholder="Buscar Dell, ThinkPad, HP, i5, i7, 16GB, SSD..." 
+                    class="w-full bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-xl pl-10 pr-10 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-pcmaker-blue focus:ring-1 focus:ring-pcmaker-blue transition-all"
+                >
+                <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <i data-lucide="x-circle" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Header Controls & Contacts -->
+            <div class="hidden md:flex items-center gap-3 text-xs">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all font-bold">
+                    <i data-lucide="sun" class="w-4 h-4 text-amber-500 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 text-slate-600 block dark:hidden"></i>
+                    <span class="dark:hidden">Modo Oscuro</span>
+                    <span class="hidden dark:inline">Modo Claro</span>
+                </button>
+
+                <a href="https://wa.me/528120003304?text=Hola%20PC%20MAKER,%20me%20interesa%20consultar%20su%20cat%C3%A1logo%20de%20equipos%20reacondicionados" target="_blank" class="flex items-center gap-2 bg-emerald-500 text-white px-4 py-2 rounded-xl hover:bg-emerald-600 transition-all font-bold shadow-md shadow-emerald-500/20">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>81 2000 3304</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 lg:px-8 py-8 flex-grow w-full">
+
+        <!-- Hero Section -->
+        <div class="relative overflow-hidden rounded-3xl p-6 md:p-10 mb-10 border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-slate-50 to-emerald-50/30 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 shadow-xl transition-colors">
+            <div class="relative z-10 max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-black bg-pcmaker-green/15 text-pcmaker-green border border-pcmaker-green/30 mb-4">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i> Equipos Reacondicionados Grado A+ Certificados
+                </div>
+                <h1 class="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
+                    Equipos de Escritorio y Laptops <span class="text-pcmaker-blue">Garantizados</span>
+                </h1>
+                <p class="text-slate-600 dark:text-slate-300 text-sm md:text-base mb-6 leading-relaxed">
+                    Ahorra hasta un <strong class="text-pcmaker-green">60% de descuento</strong> con la misma potencia y confiabilidad. Equipos empresariales inspeccionados minuciosamente, limpios y listos para trabajar.
+                </p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="#catalog" class="px-6 py-3 rounded-xl bg-pcmaker-green hover:bg-pcmaker-greenhover text-white font-black text-xs md:text-sm transition-all flex items-center gap-2 shadow-lg shadow-pcmaker-green/25">
+                        <i data-lucide="grid" class="w-4 h-4"></i> Ver Equipos Disponibles
+                    </a>
+                    <a href="https://maps.google.com/?cid=5478356759427532975" target="_blank" class="px-5 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-white font-bold text-xs md:text-sm hover:bg-slate-100 dark:hover:bg-slate-700 transition-all flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-pcmaker-blue"></i> Visitar Tienda en MTY
+                    </a>
+                </div>
+            </div>
+            <i data-lucide="laptop" class="absolute -right-6 -bottom-8 w-80 h-80 text-pcmaker-blue/10 dark:text-pcmaker-blue/5 pointer-events-none hidden md:block"></i>
+        </div>
+
+        <!-- Filter Controls -->
+        <section id="catalog" class="mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                    <h2 class="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="monitor" class="w-5 h-5 text-pcmaker-blue"></i> Inventario Disponible
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Mostrando <span id="product-count" class="text-pcmaker-green font-extrabold">0</span> equipos en tienda</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 hide-scrollbar">
+                        <button data-category="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold transition-all bg-pcmaker-blue text-white shadow-md shadow-pcmaker-blue/20 whitespace-nowrap">
+                            Todos
+                        </button>
+                        <button data-category="laptop" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 whitespace-nowrap">
+                            <i data-lucide="laptop" class="w-3.5 h-3.5 inline mr-1"></i> Laptops
+                        </button>
+                        <button data-category="desktop" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 whitespace-nowrap">
+                            <i data-lucide="monitor" class="w-3.5 h-3.5 inline mr-1"></i> Equipos de Escritorio
+                        </button>
+                    </div>
+
+                    <select id="sort-select" class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-pcmaker-blue">
+                        <option value="featured">Destacados</option>
+                        <option value="price-low">Precio: Menor a Mayor</option>
+                        <option value="price-high">Precio: Mayor a Menor</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dinámico -->
+        </section>
+
+        <!-- No Results -->
+        <div id="no-results" class="hidden text-center py-20 bg-white dark:bg-slate-900/40 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800">
+            <i data-lucide="search-x" class="w-12 h-12 text-slate-400 mx-auto mb-3"></i>
+            <h3 class="text-lg font-bold text-slate-700 dark:text-slate-300">No encontramos equipos con esa especificación</h3>
+            <button id="reset-filters-btn" class="mt-4 px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-pcmaker-blue text-xs font-bold rounded-xl border border-slate-300 dark:border-slate-700 transition-all">
+                Restablecer Filtros
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Modal de Detalles del Producto -->
+    <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl relative transform scale-95 transition-transform duration-300 my-8">
+            <button id="modal-close" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 flex items-center justify-center text-slate-500 dark:text-slate-400">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="p-6 md:p-8 max-h-[85vh] overflow-y-auto">
+                <div class="flex flex-col md:flex-row gap-6">
+                    <div class="w-full md:w-1/2 aspect-square bg-slate-100 dark:bg-slate-950 rounded-2xl overflow-hidden relative border border-slate-200 dark:border-slate-800 flex items-center justify-center p-4">
+                        <img id="modal-img" src="" alt="Producto" class="max-h-full object-contain">
+                        <span id="modal-condition" class="absolute top-3 left-3 text-[10px] font-black uppercase px-3 py-1 rounded-full border bg-pcmaker-green/20 text-pcmaker-green border-pcmaker-green/30"></span>
+                    </div>
+                    <div class="w-full md:w-1/2 flex flex-col justify-between">
+                        <div>
+                            <span id="modal-category" class="text-xs font-bold text-pcmaker-blue uppercase tracking-widest"></span>
+                            <h3 id="modal-title" class="text-xl font-black text-slate-900 dark:text-white mt-1 mb-2"></h3>
+                            <div id="modal-price" class="text-2xl font-black text-pcmaker-green mb-3"></div>
+                            <p id="modal-description" class="text-xs text-slate-600 dark:text-slate-300 mb-4 leading-relaxed"></p>
+                            <div class="mb-4">
+                                <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Ideal Para:</h4>
+                                <div id="modal-uses" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                            <div class="space-y-1.5 mb-6">
+                                <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Ficha Técnica:</h4>
+                                <div id="modal-specs-list" class="grid grid-cols-1 gap-1.5 text-xs"></div>
+                            </div>
+                        </div>
+                        <a id="modal-whatsapp-btn" href="#" target="_blank" class="w-full py-3.5 px-4 bg-emerald-500 hover:bg-emerald-600 text-white font-black rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all text-xs uppercase tracking-wider">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i> Consultar Disponibilidad
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/90 mt-16 py-12 px-4 lg:px-8 transition-colors">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                    <div class="h-12 w-auto flex items-center justify-center p-1 bg-white rounded-lg border border-slate-100 overflow-hidden">
+                        <img src="logo.png" alt="PC MAKER Logo Footer" class="h-10 w-auto object-contain" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x80?text=PC+MAKER';">
+                    </div>
+                    <div>
+                        <span class="text-base font-black text-slate-900 dark:text-white tracking-wider">PC MAKER</span>
+                        <span class="block text-[9px] text-pcmaker-blue font-bold uppercase tracking-widest -mt-1">Monterrey</span>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Especialistas en la comercialización de laptops y computadoras de escritorio reacondicionadas de grado empresarial.
+                </p>
+                <div class="flex items-center gap-2 text-xs text-pcmaker-green font-bold pt-1">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> Garantía por Escrito en Local
+                </div>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-pcmaker-blue"></i> Sucursal en Monterrey
+                </h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <strong class="text-slate-900 dark:text-white">PC MAKER MTY</strong><br>
+                    Atlixco 1602 B (Casi esq. Av. Simón Bolívar),<br>
+                    Mitras Centro, C.P. 64460, Monterrey, N.L.
+                </p>
+                <a href="https://maps.google.com/?cid=5478356759427532975" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-pcmaker-blue hover:underline font-bold pt-1">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Ver ubicación en Google Maps
+                </a>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+                    <i data-lucide="clock" class="w-4 h-4 text-pcmaker-blue"></i> Atención al Cliente
+                </h4>
+                <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-emerald-500"></i>
+                        <span>WhatsApp / Tel: <strong class="text-slate-900 dark:text-white">81 2000 3304</strong></span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-4 h-4 text-pcmaker-blue"></i>
+                        <span>Lunes a Viernes: 10:00 AM - 7:00 PM</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-4 h-4 text-pcmaker-blue"></i>
+                        <span>Sábados: 11:00 AM - 3:00 PM</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-slate-200 dark:border-slate-800/80 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+            <p>© 2026 PC MAKER. Todos los derechos reservados.</p>
+            <p class="flex items-center gap-1">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-pcmaker-green"></i> Equipos 100% Inspeccionados y Probados
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive JS Application -->
+    <script>
+        const defaultProducts = [
+            {
+                id: 1,
+                title: "Dell Latitude 5420 Empresarial",
+                category: "laptop",
+                condition: "Reacondicionado Grado A+",
+                priceNum: 8999,
+                price: "$8,999 MXN",
+                image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&auto=format&fit=crop&q=80",
+                description: "Laptop empresarial ultraligera con procesador Intel Core i5 de 11ª generación. Ideal para trabajo intensivo, oficina, escuela y movilidad.",
+                uses: ["Oficina & Home Office", "Programación / SQL", "Universidad"],
+                specs: { cpu: "Intel Core i5-1145G7", ram: "16GB DDR4", ssd: "512GB SSD NVMe", gpu: "Intel Iris Xe Graphics", screen: '14" Full HD' }
+            },
+            {
+                id: 2,
+                title: "Lenovo ThinkPad T14 Gen 2",
+                category: "laptop",
+                condition: "Reacondicionado Grado A+",
+                priceNum: 10250,
+                price: "$10,250 MXN",
+                image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=600&auto=format&fit=crop&q=80",
+                description: "El estándar empresarial por excelencia. Teclado ergonómico resistente a derrames y potente procesador Ryzen 5 Pro.",
+                uses: ["Punto de Venta", "Uso Rudo", "Diseño 2D"],
+                specs: { cpu: "AMD Ryzen 5 Pro 5650U", ram: "16GB DDR4", ssd: "256GB SSD NVMe", gpu: "AMD Radeon Graphics", screen: '14" IPS FHD' }
+            },
+            {
+                id: 3,
+                title: "HP EliteDesk 800 G5 SFF",
+                category: "desktop",
+                condition: "Reacondicionado Grado A+",
+                priceNum: 6999,
+                price: "$6,999 MXN",
+                image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=600&auto=format&fit=crop&q=80",
+                description: "Computadora de escritorio compacta ideal para punto de venta, oficina corporativa o tareas escolares avanzadas.",
+                uses: ["Oficina Corporativa", "Punto de Venta", "Multitarea"],
+                specs: { cpu: "Intel Core i5-9500", ram: "16GB DDR4", ssd: "480GB SSD NVMe", gpu: "Intel UHD 630", screen: "Factor compacto SFF" }
+            }
+        ];
+
+        let products = JSON.parse(localStorage.getItem("pcmaker_inventory")) || defaultProducts;
+
+        let activeCategory = "all";
+        let searchQuery = "";
+        let sortBy = "featured";
+
+        const gridContainer = document.getElementById("product-grid");
+        const noResults = document.getElementById("no-results");
+        const searchInput = document.getElementById("search-input");
+        const clearSearchBtn = document.getElementById("clear-search");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const sortSelect = document.getElementById("sort-select");
+        const productCount = document.getElementById("product-count");
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains("dark")) {
+                html.classList.remove("dark");
+                html.classList.add("light");
+                localStorage.setItem("pcmaker-theme", "light");
+            } else {
+                html.classList.remove("light");
+                html.classList.add("dark");
+                localStorage.setItem("pcmaker-theme", "dark");
+            }
+        }
+        document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
+        document.getElementById("theme-toggle-mobile")?.addEventListener("click", toggleTheme);
+
+        function renderProducts() {
+            gridContainer.innerHTML = "";
+
+            let filtered = products.filter(product => {
+                const matchesCategory = activeCategory === "all" || product.category === activeCategory;
+                const searchLower = searchQuery.toLowerCase();
+                const matchesSearch = product.title.toLowerCase().includes(searchLower) ||
+                                     product.specs.cpu.toLowerCase().includes(searchLower) ||
+                                     product.description.toLowerCase().includes(searchLower);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (sortBy === "price-low") filtered.sort((a, b) => a.priceNum - b.priceNum);
+            if (sortBy === "price-high") filtered.sort((a, b) => b.priceNum - a.priceNum);
+
+            productCount.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                noResults.classList.remove("hidden");
+            } else {
+                noResults.classList.add("hidden");
+                filtered.forEach(product => {
+                    const card = document.createElement("div");
+                    card.className = "theme-card rounded-3xl p-5 flex flex-col justify-between group cursor-pointer";
+                    card.onclick = () => openModal(product);
+
+                    card.innerHTML = `
+                        <div>
+                            <div class="relative w-full h-48 bg-slate-100 dark:bg-slate-950/80 rounded-2xl overflow-hidden mb-4 border border-slate-200 dark:border-slate-800/80 flex items-center justify-center p-3">
+                                <img src="${product.image}" alt="${product.title}" class="max-h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                                <span class="absolute top-3 left-3 text-[10px] font-black uppercase px-2.5 py-1 rounded-full border bg-pcmaker-green/15 text-pcmaker-green border-pcmaker-green/30">
+                                    ${product.condition || 'Reacondicionado A+'}
+                                </span>
+                            </div>
+                            <span class="text-[11px] uppercase tracking-widest font-extrabold text-pcmaker-blue">
+                                ${product.category === 'laptop' ? 'Laptop Reacondicionada' : 'Escritorio / PC'}
+                            </span>
+                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 group-hover:text-pcmaker-blue transition-colors line-clamp-1">${product.title}</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 line-clamp-2 leading-relaxed">${product.description}</p>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="text-[10px] font-semibold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1 rounded-lg text-slate-700 dark:text-slate-300">💻 ${product.specs.cpu}</span>
+                                <span class="text-[10px] font-semibold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1 rounded-lg text-slate-700 dark:text-slate-300">⚡ ${product.specs.ram}</span>
+                                <span class="text-[10px] font-semibold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1 rounded-lg text-slate-700 dark:text-slate-300">💾 ${product.specs.ssd}</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between">
+                            <div>
+                                <span class="block text-[9px] text-slate-400 uppercase font-bold tracking-wider">Precio</span>
+                                <span class="text-lg font-black text-pcmaker-green">${product.price}</span>
+                            </div>
+                            <button class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-pcmaker-blue hover:text-white text-xs font-bold transition-all border border-slate-200 dark:border-slate-700">
+                                Ver Ficha →
+                            </button>
+                        </div>
+                    `;
+                    gridContainer.appendChild(card);
+                });
+            }
+            lucide.createIcons();
+        }
+
+        const modal = document.getElementById("product-modal");
+        function openModal(product) {
+            document.getElementById("modal-img").src = product.image;
+            document.getElementById("modal-category").textContent = product.category === 'laptop' ? 'Laptop Reacondicionada' : 'Equipo de Escritorio';
+            document.getElementById("modal-condition").textContent = product.condition || 'Reacondicionado A+';
+            document.getElementById("modal-title").textContent = product.title;
+            document.getElementById("modal-price").textContent = product.price;
+            document.getElementById("modal-description").textContent = product.description;
+            
+            document.getElementById("modal-uses").innerHTML = (product.uses || ["Oficina", "Estudio"]).map(u => `<span class="text-[10px] font-extrabold bg-slate-100 dark:bg-slate-800 text-pcmaker-blue border border-pcmaker-blue/30 px-2.5 py-1 rounded-md">${u}</span>`).join('');
+
+            document.getElementById("modal-specs-list").innerHTML = `
+                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><span class="text-slate-500">CPU:</span><span class="font-bold text-slate-800 dark:text-white text-right">${product.specs.cpu}</span></div>
+                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><span class="text-slate-500">RAM:</span><span class="font-bold text-slate-800 dark:text-white text-right">${product.specs.ram}</span></div>
+                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><span class="text-slate-500">Almacenamiento:</span><span class="font-bold text-slate-800 dark:text-white text-right">${product.specs.ssd}</span></div>
+            `;
+
+            const waText = encodeURIComponent(`Hola PC MAKER, me interesa consultar disponibilidad del equipo: "${product.title}" (${product.price}).`);
+            document.getElementById("modal-whatsapp-btn").href = `https://wa.me/528120003304?text=${waText}`;
+
+            modal.classList.remove("hidden");
+            setTimeout(() => { modal.classList.remove("opacity-0"); modal.firstElementChild.classList.remove("scale-95"); }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add("opacity-0");
+            modal.firstElementChild.classList.add("scale-95");
+            setTimeout(() => modal.classList.add("hidden"), 300);
+        }
+        document.getElementById("modal-close").onclick = closeModal;
+        modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+
+        filterBtns.forEach(btn => {
+            btn.onclick = () => {
+                filterBtns.forEach(b => b.classList.remove("active", "bg-pcmaker-blue", "text-white", "shadow-md"));
+                btn.classList.add("active", "bg-pcmaker-blue", "text-white", "shadow-md");
+                activeCategory = btn.getAttribute("data-category");
+                renderProducts();
+            };
+        });
+
+        searchInput.oninput = (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
+            renderProducts();
+        };
+
+        clearSearchBtn.onclick = () => {
+            searchInput.value = "";
+            searchQuery = "";
+            clearSearchBtn.classList.add("hidden");
+            renderProducts();
+        };
+
+        sortSelect.onchange = (e) => {
+            sortBy = e.target.value;
+            renderProducts();
+        };
+
+        window.onload = function() {
+            const savedTheme = localStorage.getItem("pcmaker-theme") || "light";
+            document.documentElement.className = savedTheme;
+            lucide.createIcons();
+            renderProducts();
+        };
+    </script>
+</body>
+</html>
