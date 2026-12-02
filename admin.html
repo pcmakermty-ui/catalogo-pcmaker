@@ -110,9 +110,12 @@
 
             <!-- Tabla de Inventario -->
             <div class="lg:col-span-2 bg-slate-800 p-6 rounded-3xl border border-slate-700 overflow-x-auto">
-                <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center justify-between mb-4 gap-2">
                     <h3 class="text-base font-black">Inventario Registrado</h3>
-                    <button id="reset-default" class="text-xs text-red-400 hover:underline">Restaurar Ejemplo</button>
+                    <div class="flex items-center gap-3">
+                        <button id="export-json" type="button" class="px-3 py-1.5 bg-pcmaker-blue hover:bg-sky-600 text-white text-xs font-bold rounded-xl">Exportar JSON</button>
+                        <button id="reset-default" type="button" class="text-xs text-red-400 hover:underline">Restaurar Ejemplo</button>
+                    </div>
                 </div>
                 <table class="w-full text-left text-xs">
                     <thead>
@@ -143,7 +146,7 @@
         document.getElementById("login-form").onsubmit = (e) => {
             e.preventDefault();
             const pass = document.getElementById("pass-input").value;
-            if (pass === "1234") {
+            if (pass === "1724") {
                 document.getElementById("login-screen").classList.add("hidden");
                 document.getElementById("admin-panel").classList.remove("hidden");
                 renderTable();
@@ -242,6 +245,16 @@
                 localStorage.setItem("pcmaker_inventory", JSON.stringify(products));
                 renderTable();
             }
+        };
+
+        document.getElementById("export-json").onclick = () => {
+            const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "productos.json";
+            a.click();
+            URL.revokeObjectURL(url);
         };
 
         document.getElementById("reset-default").onclick = () => {

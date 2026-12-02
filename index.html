@@ -534,11 +534,27 @@
             renderProducts();
         };
 
+        async function loadInventory() {
+            try {
+                const res = await fetch("productos.json?v=" + Date.now());
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data) && data.length > 0) {
+                        products = data;
+                        renderProducts();
+                    }
+                }
+            } catch (e) {
+                // Si aún no existe productos.json o falla fetch, se queda con localStorage o defaultProducts
+            }
+        }
+
         window.onload = function() {
             const savedTheme = localStorage.getItem("pcmaker-theme") || "light";
             document.documentElement.className = savedTheme;
             lucide.createIcons();
             renderProducts();
+            loadInventory();
         };
     </script>
 </body>
