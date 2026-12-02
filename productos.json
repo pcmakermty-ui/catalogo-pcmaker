@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "title": "Dell Latitude 5420 Empresarial",
+    "category": "laptop",
+    "priceNum": 8999,
+    "price": "$8,999 MXN",
+    "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&auto=format&fit=crop&q=80",
+    "description": "Laptop empresarial ultraligera.",
+    "specs": {
+      "cpu": "Intel Core i5-1145G7",
+      "ram": "16GB DDR4",
+      "ssd": "512GB SSD",
+      "gpu": "Intel Iris Xe"
+    }
+  },
+  {
+    "id": 2,
+    "title": "Lenovo ThinkPad T14 Gen 2",
+    "category": "laptop",
+    "priceNum": 6999,
+    "price": "$6999 MXN",
+    "image": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=600&auto=format&fit=crop&q=80",
+    "description": "Teclado ergonómico y resistente.",
+    "specs": {
+      "cpu": "Ryzen 5 Pro 5650U",
+      "ram": "16GB DDR4",
+      "ssd": "256GB SSD",
+      "gpu": "AMD Radeon"
+    }
+  },
+  {
+    "id": 1792702803425,
+    "title": "Lenovo Thinkpad E14",
+    "category": "laptop",
+    "priceNum": 4500,
+    "price": "$4500 MXN",
+    "image": "https://raw.githubusercontent.com/pcmakermty-ui/catalogo-pcmaker/refs/heads/main/img/Lenovo%20Thinkpad%20E14.jpeg",
+    "description": "Ideal para uso estudiantil",
+    "condition": "Reacondicionado Grado A+",
+    "specs": {
+      "cpu": "Ryzen 3 - 5ta gen",
+      "ram": "12GB DDR4",
+      "ssd": "256GB NVME",
+      "gpu": "Radeon"
+    }
+  }
+]
