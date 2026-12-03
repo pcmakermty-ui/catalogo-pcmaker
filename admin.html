@@ -70,7 +70,7 @@
                         </div>
                         <div>
                             <label class="block font-bold text-slate-400 mb-1">Precio (MXN)</label>
-                            <input type="number" id="p-price" required placeholder="8999" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white">
+                            <input type="text" inputmode="numeric" id="p-price" required placeholder="8,999" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white">
                         </div>
                     </div>
                     <div>
@@ -142,6 +142,16 @@
 
         let products = JSON.parse(localStorage.getItem("pcmaker_inventory")) || defaultProducts;
 
+        // Formato de precios (siempre con coma, estilo México)
+        const fmt = n => `$${Number(n).toLocaleString('en-US')} MXN`;
+        const parsePrice = s => Number(String(s).replace(/[^\d]/g, ""));
+
+        // Agrega comas mientras escribes
+        document.getElementById("p-price").addEventListener("input", e => {
+            const n = parsePrice(e.target.value);
+            e.target.value = n ? n.toLocaleString('en-US') : "";
+        });
+
         // Login (Contraseña inicial: 1234)
         document.getElementById("login-form").onsubmit = (e) => {
             e.preventDefault();
@@ -167,7 +177,7 @@
                         <span class="font-bold">${p.title}</span>
                     </td>
                     <td class="py-3 px-2 uppercase text-[10px] text-pcmaker-blue font-bold">${p.category}</td>
-                    <td class="py-3 px-2 font-black text-pcmaker-green">${p.price}</td>
+                    <td class="py-3 px-2 font-black text-pcmaker-green">${fmt(p.priceNum)}</td>
                     <td class="py-3 px-2 text-right space-x-2">
                         <button onclick="editItem(${p.id})" class="text-pcmaker-blue hover:underline font-bold">Editar</button>
                         <button onclick="deleteItem(${p.id})" class="text-red-400 hover:underline font-bold">Borrar</button>
@@ -184,8 +194,8 @@
             const editId = document.getElementById("edit-id").value;
             const title = document.getElementById("p-title").value;
             const category = document.getElementById("p-category").value;
-            const priceNum = Number(document.getElementById("p-price").value);
-            const price = `$${priceNum.toLocaleString()} MXN`;
+            const priceNum = parsePrice(document.getElementById("p-price").value);
+            const price = fmt(priceNum);
             const image = document.getElementById("p-image").value;
             const description = document.getElementById("p-desc").value;
             const cpu = document.getElementById("p-cpu").value;
@@ -221,7 +231,7 @@
             document.getElementById("edit-id").value = p.id;
             document.getElementById("p-title").value = p.title;
             document.getElementById("p-category").value = p.category;
-            document.getElementById("p-price").value = p.priceNum;
+            document.getElementById("p-price").value = Number(p.priceNum).toLocaleString('en-US');
             document.getElementById("p-image").value = p.image;
             document.getElementById("p-desc").value = p.description;
             document.getElementById("p-cpu").value = p.specs.cpu;

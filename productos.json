@@ -1,48 +1,178 @@
 [
   {
-    "id": 1,
-    "title": "Dell Latitude 5420 Empresarial",
+    "id": 1796256719367,
+    "title": "Lenovo Thinkpad T14 gen 2",
     "category": "laptop",
-    "priceNum": 8999,
-    "price": "$8,999 MXN",
-    "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&auto=format&fit=crop&q=80",
-    "description": "Laptop empresarial ultraligera.",
+    "priceNum": 6999,
+    "price": "$6,999 MXN",
+    "image": "https://raw.githubusercontent.com/pcmakermty-ui/catalogo-pcmaker/refs/heads/main/img/Lap%20lenovo%20thinkpad%20t14%20gen%202.jpeg",
+    "description": "Uso Rudo, Ingeniería, Empresarial",
+    "condition": "Reacondicionado Grado A+",
     "specs": {
-      "cpu": "Intel Core i5-1145G7",
+      "cpu": "Ryzen 5 PRO 5650U",
       "ram": "16GB DDR4",
-      "ssd": "512GB SSD",
+      "ssd": "512GB NVMe",
+      "gpu": "Radeon"
+    }
+  },
+  {
+    "id": 1796256927161,
+    "title": "Lenovo Thinkpad T14s gen 3",
+    "category": "laptop",
+    "priceNum": 8500,
+    "price": "$8,500 MXN",
+    "image": "https://raw.githubusercontent.com/pcmakermty-ui/catalogo-pcmaker/refs/heads/main/img/Lap%20lenovo%20thinkpad%20t14s.jpeg",
+    "description": "Diseño 2D/3D, Programación, Edición",
+    "condition": "Reacondicionado Grado A+",
+    "specs": {
+      "cpu": "Ryzen 7 PRO 6850U",
+      "ram": "16GB DDR5",
+      "ssd": "512GB NVMe",
+      "gpu": "Radeon"
+    }
+  },
+  {
+    "id": 1796257120479,
+    "title": "Lenovo Thinkpad E14 gen 3",
+    "category": "laptop",
+    "priceNum": 4500,
+    "price": "$4,500 MXN",
+    "image": "https://raw.githubusercontent.com/pcmakermty-ui/catalogo-pcmaker/refs/heads/main/img/Lap%20lenovo%20thinkpad%20e14.jpeg",
+    "description": "Oficina, Universidad, Navegación",
+    "condition": "Reacondicionado Grado A+",
+    "specs": {
+      "cpu": "Ryzen 3 - 5300U",
+      "ram": "12GB DDR4",
+      "ssd": "256GB NVMe",
+      "gpu": "Radeon"
+    }
+  },
+  {
+    "id": 1796257338760,
+    "title": "Lenovo Thinkbook 14",
+    "category": "laptop",
+    "priceNum": 7999,
+    "price": "$7,999 MXN",
+    "image": "https://raw.githubusercontent.com/pcmakermty-ui/catalogo-pcmaker/refs/heads/main/img/Lap%20lenovo%20thinkbook%2014.jpeg",
+    "description": "Home Office, Diseño 2D, Programación",
+    "condition": "Reacondicionado Grado A+",
+    "specs": {
+      "cpu": "Core i7 - 10510U",
+      "ram": "16GB DDR4",
+      "ssd": "512GB NVMe",
+      "gpu": "Intel UHD Graphics"
+    }
+  },
+  {
+    "id": 1796257494288,
+    "title": "Dell Latitude 7410",
+    "category": "laptop",
+    "priceNum": 5500,
+    "price": "$5,500 MXN",
+    "image": "https://raw.githubusercontent.com/pcmakermty-ui/catalogo-pcmaker/refs/heads/main/img/Lap%20dell%20latitude%207410.jpeg",
+    "description": "Ultraligera, Oficina, Universidad",
+    "condition": "Reacondicionado Grado A+",
+    "specs": {
+      "cpu": "Core i5 - 10310U",
+      "ram": "8GB DDR4",
+      "ssd": "256GB NVMe",
+      "gpu": "Intel UHD Graphics"
+    }
+  },
+  {
+    "id": 1796257625984,
+    "title": "Dell Latitude 5420",
+    "category": "laptop",
+    "priceNum": 7500,
+    "price": "$7,500 MXN",
+    "image": "https://raw.githubusercontent.com/pcmakermty-ui/catalogo-pcmaker/refs/heads/main/img/Lap%20dell%20latitude%205420.jpeg",
+    "description": "Ingeniería, Contabilidad, Home Office",
+    "condition": "Reacondicionado Grado A+",
+    "specs": {
+      "cpu": "Core i7 - 1185G7",
+      "ram": "16GB DDR4",
+      "ssd": "256GB NVMe",
       "gpu": "Intel Iris Xe"
     }
   },
   {
-    "id": 2,
-    "title": "Lenovo ThinkPad T14 Gen 2",
+    "id": 1796257765129,
+    "title": "Dell Latitude 5400",
     "category": "laptop",
-    "priceNum": 6999,
-    "price": "$6999 MXN",
-    "image": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=600&auto=format&fit=crop&q=80",
-    "description": "Teclado ergonómico y resistente.",
+    "priceNum": 5850,
+    "price": "$5,850 MXN",
+    "image": "https://raw.githubusercontent.com/pcmakermty-ui/catalogo-pcmaker/refs/heads/main/img/Lap%20dell%20latitude%205400.jpeg",
+    "description": "Oficina, Estudio, Administración",
+    "condition": "Reacondicionado Grado A+",
     "specs": {
-      "cpu": "Ryzen 5 Pro 5650U",
+      "cpu": "Core i5 - 8265U",
       "ram": "16GB DDR4",
-      "ssd": "256GB SSD",
-      "gpu": "AMD Radeon"
+      "ssd": "512GB NVMe",
+      "gpu": "Intel UHD Graphics"
     }
   },
   {
-    "id": 1792702803425,
-    "title": "Lenovo Thinkpad E14",
-    "category": "laptop",
-    "priceNum": 4500,
-    "price": "$4500 MXN",
-    "image": "https://raw.githubusercontent.com/pcmakermty-ui/catalogo-pcmaker/refs/heads/main/img/Lenovo%20Thinkpad%20E14.jpeg",
-    "description": "Ideal para uso estudiantil",
+    "id": 1796258142664,
+    "title": "Dell Optiplex 3020",
+    "category": "desktop",
+    "priceNum": 3000,
+    "price": "$3,000 MXN",
+    "image": "https://raw.githubusercontent.com/pcmakermty-ui/catalogo-pcmaker/refs/heads/main/img/Cpu%20dell%20optiplex%203020.jpeg",
+    "description": "Tareas Escolares, Navegación, Administración",
     "condition": "Reacondicionado Grado A+",
     "specs": {
-      "cpu": "Ryzen 3 - 5ta gen",
+      "cpu": "Core i5 - 4ta gen",
+      "ram": "8GB DDR3",
+      "ssd": "128GB SSD, 500GB HDD",
+      "gpu": "Intel HD Graphics"
+    }
+  },
+  {
+    "id": 1796258325754,
+    "title": "Hp Z2 mini",
+    "category": "desktop",
+    "priceNum": 6500,
+    "price": "$6,500 MXN",
+    "image": "https://raw.githubusercontent.com/pcmakermty-ui/catalogo-pcmaker/refs/heads/main/img/Cpu%20hp%20z2%20mini.jpeg",
+    "description": "Diseño 2D/3D, AutoCAD, Ingeniería",
+    "condition": "Reacondicionado Grado A+",
+    "specs": {
+      "cpu": "Core i7 - 6ta gen",
       "ram": "12GB DDR4",
-      "ssd": "256GB NVME",
-      "gpu": "Radeon"
+      "ssd": "256GB NVMe",
+      "gpu": "Intel UHD Graphics"
+    }
+  },
+  {
+    "id": 1796258588122,
+    "title": "Hp 280 gen 3",
+    "category": "desktop",
+    "priceNum": 6000,
+    "price": "$6,000 MXN",
+    "image": "https://raw.githubusercontent.com/pcmakermty-ui/catalogo-pcmaker/refs/heads/main/img/Cpu%20hp%20280%20g3.jpeg",
+    "description": "Contabilidad, Multitarea, Estudio",
+    "condition": "Reacondicionado Grado A+",
+    "specs": {
+      "cpu": "Core i5 - 8va gen",
+      "ram": "16GB DDR4",
+      "ssd": "512GB NVMe",
+      "gpu": "Intel UHD Graphics"
+    }
+  },
+  {
+    "id": 1796258699575,
+    "title": "Hp 280 gen 2",
+    "category": "desktop",
+    "priceNum": 4000,
+    "price": "$4,000 MXN",
+    "image": "https://raw.githubusercontent.com/pcmakermty-ui/catalogo-pcmaker/refs/heads/main/img/Cpu%20hp%20280%20g2.jpeg",
+    "description": "Tareas Escolares, Administración, Navegación",
+    "condition": "Reacondicionado Grado A+",
+    "specs": {
+      "cpu": "Core i5 - 6ta gen",
+      "ram": "8GB DDR4",
+      "ssd": "240GB SSD",
+      "gpu": "Intel HD Graphics"
     }
   }
 ]
