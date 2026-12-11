@@ -174,5 +174,21 @@
       "ssd": "240GB SSD",
       "gpu": "Intel HD Graphics"
     }
+  },
+  {
+    "id": 1797009723462,
+    "title": "Punto de venta",
+    "category": "desktop",
+    "priceNum": 5500,
+    "price": "$5,500 MXN",
+    "image": "https://raw.githubusercontent.com/pcmakermty-ui/catalogo-pcmaker/refs/heads/main/img/punto%20de%20venta.jpeg",
+    "description": "Punto de venta, Escáner código de barras, Impresora de tickets, Caja de dinero",
+    "condition": "Reacondicionado Grado A+",
+    "specs": {
+      "cpu": "AMD G-Series",
+      "ram": "8GB DDR4",
+      "ssd": "128GB NVMe",
+      "gpu": "Radeon"
+    }
   }
 ]
